@@ -23,6 +23,17 @@ class TaskService
     }
 
     /**
+     * Load relations for a task.
+     *
+     * @param Task $task
+     * @return Task
+     */
+    public function loadRelations(Task $task): Task
+    {
+        return $task->load(['creator', 'assignees', 'comments.user']);
+    }
+
+    /**
      * Store a new task.
      *
      * @param TaskDTO $dto
