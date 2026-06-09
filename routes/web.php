@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\CommentController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
 
-Route::inertia('/', 'Welcome')->name('home');
-
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/', [TaskController::class, 'index'])->name('home');
     Route::get('dashboard', [TaskController::class, 'index'])->name('dashboard');
 
     Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
