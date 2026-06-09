@@ -239,6 +239,19 @@ const formatDate = (dateStr: string) => {
             <div class="flex flex-1 flex-col md:flex-row overflow-y-auto min-h-0">
                 <!-- Left: Form inputs -->
                 <div :class="['flex-1 p-6 space-y-4 overflow-y-auto', task ? 'md:border-r border-zinc-100 dark:border-zinc-800' : '']">
+                    <!-- Creator Info (Only in Edit mode) -->
+                    <div v-if="task && task.creator" class="flex items-center gap-2.5 text-xs text-zinc-500 bg-zinc-50 dark:bg-zinc-900/40 p-3 rounded-lg border border-zinc-200/50 dark:border-zinc-850">
+                        <Avatar class="h-6 w-6">
+                            <AvatarFallback class="text-[9px] font-semibold bg-zinc-200 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+                                {{ getInitials(task.creator.name) }}
+                            </AvatarFallback>
+                        </Avatar>
+                        <div class="flex flex-col">
+                            <span class="text-zinc-400 dark:text-zinc-500 text-[10px]">Created by</span>
+                            <span class="font-medium text-zinc-800 dark:text-zinc-200">{{ task.creator.name }} ({{ task.creator.email }})</span>
+                        </div>
+                    </div>
+
                     <!-- Title -->
                     <div class="space-y-1">
                         <Label for="title">Title</Label>
