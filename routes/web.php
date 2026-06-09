@@ -1,12 +1,15 @@
-use App\Http\Controllers\TaskController;
+<?php
+
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\TaskController;
 
 Route::inertia('/', 'Welcome')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', [TaskController::class, 'index'])->name('dashboard');
-    
+
     Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
+    Route::get('tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
     Route::put('tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::put('tasks/{task}/status', [TaskController::class, 'updateStatus'])->name('tasks.update-status');
     Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
