@@ -2,18 +2,21 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
-        "user_id",
-        "title",
-        "description",
-        "priority",
-        "due_date",
-        "status",
-        "order"
+        'user_id',
+        'title',
+        'description',
+        'priority',
+        'due_date',
+        'status',
+        'order',
     ];
 
     public function creator()
