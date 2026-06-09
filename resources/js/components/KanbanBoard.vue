@@ -81,12 +81,6 @@ const openCreateModal = (statusId: string = 'todo') => {
     isModalOpen.value = true;
 };
 
-// Open task modal for editing
-const openEditModal = (task: Task) => {
-    selectedTask.value = task;
-    isModalOpen.value = true;
-};
-
 // Drag & Drop
 const onDragStart = (e: DragEvent, task: Task) => {
     draggedTaskId.value = task.id;
@@ -200,7 +194,6 @@ const onDrop = (e: DragEvent, columnStatus: string) => {
                         v-for="task in getTasksByStatus(col.id)"
                         :key="task.id"
                         :task="task"
-                        @click="openEditModal"
                         @dragstart="onDragStart"
                     />
 
