@@ -33,6 +33,17 @@ class TaskController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     */
+    public function show(Task $task): Response
+    {
+        return Inertia::render('Task/Show', [
+            'task' => $this->taskService->loadRelations($task),
+            'users' => User::select(['id', 'name', 'email'])->get(),
+        ]);
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreTaskRequest $request): RedirectResponse
