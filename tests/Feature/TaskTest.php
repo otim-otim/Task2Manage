@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\User;
-use App\Models\Task;
 use App\Models\Comment;
+use App\Models\Task;
+use App\Models\User;
 
 test('guests cannot view dashboard or create tasks', function () {
     $this->get(route('dashboard'))->assertRedirect(route('login'));
@@ -48,7 +48,7 @@ test('authenticated users can create a task with multiple assignees', function (
     $response = $this->post(route('tasks.store'), $payload);
 
     $response->assertRedirect();
-    
+
     $task = Task::where('title', 'Assigned Task')->first();
     expect($task)->not->toBeNull();
     expect($task->assignees)->toHaveCount(2);
@@ -108,4 +108,15 @@ test('comment owner can delete comment but others cannot', function () {
     $this->actingAs($owner);
     $this->delete(route('comments.destroy', $comment))->assertRedirect();
     $this->assertDatabaseMissing('comments', ['id' => $comment->id]);
+});
+
+test('authenticated users can view task details page', function () {
+    $user = User::factory()->create();
+    $task = Task::factory()->create(['user_id' => $user->id]);
+
+    $this->actingAs($user);
+
+    $response = $this->get(route('tasks.show', $task));
+
+    $response->assertOk();
 });
