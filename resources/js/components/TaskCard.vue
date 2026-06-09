@@ -23,12 +23,13 @@ interface Task {
     assignees: User[];
 }
 
+import { router } from '@inertiajs/vue3';
+
 const props = defineProps<{
     task: Task;
 }>();
 
 const emit = defineEmits<{
-    (e: 'click', task: Task): void;
     (e: 'dragstart', event: DragEvent, task: Task): void;
 }>();
 
@@ -80,7 +81,7 @@ const handleDragStart = (e: DragEvent) => {
     <div
         draggable="true"
         @dragstart="handleDragStart"
-        @click="emit('click', task)"
+        @click="router.visit('/tasks/' + task.id)"
         class="group relative flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md cursor-grab active:cursor-grabbing dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
     >
         <!-- Title & Priority -->
